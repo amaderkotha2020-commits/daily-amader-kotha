@@ -1,2 +1,27 @@
-# daily-amader-kotha
- দৈনিক আমাদের কথা - Automatic News System
+# দৈনিক আমাদের কথা — News Draft Automation
+
+GitHub Actions প্রতি ৩০ মিনিটে RSS ফিড পরীক্ষা করে। একই খবর অন্তত দুইটি আলাদা সূত্রে পাওয়া গেলে Gemini দিয়ে তথ্যনির্ভর বাংলা খসড়া তৈরি করে এবং WordPress.com-এ **Draft** হিসেবে পাঠায়। স্বয়ংক্রিয় প্রকাশ বন্ধ; কোনো পোস্ট Published হবে না।
+
+## ব্যবহৃত সংবাদসূত্র
+- প্রথম আলো
+- bdnews24
+- যুগান্তর
+- কালের কণ্ঠ
+- জাগো নিউজ
+- The Daily Star
+
+ফিডের প্রাপ্যতা/URL পরিবর্তিত হলে কিছু উৎস সাময়িকভাবে বাদ পড়তে পারে। RSS-এ পাওয়া তথ্যের বাইরে কোনো তথ্য যোগ করার নির্দেশ নেই।
+
+## একবারের প্রয়োজনীয় অনুমোদন
+GitHub repository → Settings → Secrets and variables → Actions → New repository secret-এ যোগ করতে হবে:
+- `GEMINI_API_KEY`: Google AI Studio থেকে Gemini API key
+- `WPCOM_TOKEN`: WordPress.com OAuth access token, যাতে সাইটে Draft তৈরি এবং Media upload করার অনুমতি আছে
+
+এই গোপন মানগুলো ছাড়া workflow চললেও কোনো পোস্ট তৈরি করবে না। টোকেন বা API key কখনো কোডে লিখবেন না বা চ্যাটে পাঠাবেন না।
+
+## সীমাবদ্ধতা
+- GitHub-এর scheduled workflow নির্দিষ্ট মিনিটে চলার নিশ্চয়তা দেয় না; ব্যস্ত সময়ে দেরি হতে পারে।
+- RSS-এ ছবি থাকলে সেটিকে featured image হিসেবে আপলোডের চেষ্টা করে; ছবি না থাকলে ছবি ছাড়া Draft হতে পারে।
+- একই ঘটনার শিরোনাম মিলিয়ে ডুপ্লিকেট ঠেকানোর প্রাথমিক ব্যবস্থা আছে; এটি শতভাগ নির্ভুল নয়।
+- দুই উৎসে একই খবর না মিললে সেটি Draft করবে না।
+- প্রথমবার চালুর আগে API credentials যোগ ও পরীক্ষা আবশ্যক।
