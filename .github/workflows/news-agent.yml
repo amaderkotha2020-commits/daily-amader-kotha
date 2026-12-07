@@ -1,6 +1,8 @@
 name: Daily Amader Kotha News Drafts
 
 on:
+  schedule:
+    - cron: "*/30 * * * *"
   workflow_dispatch:
 
 permissions:
@@ -28,7 +30,8 @@ jobs:
         with:
           path: processed.json
           key: news-state-${{ github.run_id }}
-          restore-keys: news-state-
+          restore-keys: |
+            news-state-
       - name: Run news agent
         env:
           WPCOM_SITE: dailyamaderkotha.wordpress.com
