@@ -72,7 +72,7 @@ def make_groups(items):
 def gemini_article(group):
     evidence="\n\n".join(f'Source: {x["source"]}\nTitle: {x["title"]}\nSummary: {x["summary"]}\nURL: {x["link"]}' for x in group)
     prompt=f"""আপনি দৈনিক আমাদের কথার সংবাদ ডেস্ক। নিচের অন্তত দুইটি সূত্রে প্রকাশিত একই ঘটনার তথ্যের ভিত্তিতে নিরপেক্ষ, সংযত বাংলা সংবাদ তৈরি করুন। কোনো অনুপস্থিত তথ্য, উদ্ধৃতি, সংখ্যা বা দাবি বানাবেন না। মতামত/অনুমান বাদ দিন। কেরানীগঞ্জ/ঢাকার খবর অগ্রাধিকার পাবে। ২-৪টি ছোট অনুচ্ছেদ লিখুন। JSON ছাড়া কিছু দেবেন না: {{"title":"শিরোনাম","content":"অনুচ্ছেদসহ সংবাদ","excerpt":"সংক্ষিপ্ত সারাংশ","category":"বাংলাদেশ/রাজনীতি/কেরানীগঞ্জ/ঢাকা/আন্তর্জাতিক/অন্যান্য"}}\n\nতথ্য:\n{evidence}"""
-    url=f"https://generativelanguage.googleapis.com/v1beta/models/gemini-2.0-flash:generateContent?key={GEMINI_KEY}"
+    url=f"https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:generateContent?key={GEMINI_KEY}"
     r=requests.post(url,json={"contents":[{"parts":[{"text":prompt}]}],"generationConfig":{"responseMimeType":"application/json"}},timeout=60)
     r.raise_for_status()
     raw=r.json()["candidates"][0]["content"]["parts"][0]["text"]
